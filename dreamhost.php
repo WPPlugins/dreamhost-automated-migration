@@ -2,10 +2,10 @@
 /*
 Plugin Name: DreamHost Automated Migration
 Plugin URI: https://www.dreamhost.com
-Description: The easiest way to migrate your site to Dreamhost.
+Description: The easiest way to migrate your site to DreamHost.
 Author: DreamHost
 Author URI: https://www.dreamhost.com
-Version: 3.1
+Version: 3.2
 Network: True
  */
 
@@ -52,6 +52,7 @@ register_deactivation_hook(__FILE__, array($wp_action, 'deactivate'));
 
 add_action('wp_footer', array($wp_action, 'footerHandler'), 100);
 
+##WPCLIMODULE##
 if (is_admin()) {
 	require_once dirname( __FILE__ ) . '/wp_admin.php';
 	$wpadmin = new DHWPAdmin($bvsettings, $bvsiteinfo);
@@ -77,8 +78,16 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 	require_once dirname( __FILE__ ) . '/callback/base.php';
 	require_once dirname( __FILE__ ) . '/callback/response.php';
 	require_once dirname( __FILE__ ) . '/callback/request.php';
-	
-	$account = DHAccount::find($bvsettings, $_REQUEST['pubkey']);
+	require_once dirname( __FILE__ ) . '/recover.php';
+
+	$pubkey = $_REQUEST['pubkey'];
+
+	if (array_key_exists('rcvracc', $_REQUEST)) {
+		$account = DHRecover::find($bvsettings, $pubkey);
+	} else {
+		$account = DHAccount::find($bvsettings, $pubkey);
+	}
+
 	$request = new BVCallbackRequest($account, $_REQUEST);
 	$response = new BVCallbackResponse($request->bvb64cksize);
 
@@ -109,7 +118,9 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 			"account_info" => $account ? $account->respInfo() : array("error" => "ACCOUNT_NOT_FOUND"),
 			"request_info" => $request->respInfo(),
 			"bvinfo" => $bvinfo->respInfo(),
-		  "statusmsg" => "FAILED_AUTH"
+			"statusmsg" => "FAILED_AUTH",
+			"api_pubkey" => substr(DHAccount::getApiPublicKey($bvsettings), 0, 8),
+			"def_sigmatch" => substr(DHAccount::getSigMatch($request, DHRecover::getDefaultSecret($bvsettings)), 0, 8)
 		);
 		$response->terminate($resp);
 	}

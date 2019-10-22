@@ -3,14 +3,26 @@
 if (!defined('ABSPATH')) exit;
 if (!class_exists('DHWPAPI')) :
 	class DHWPAPI {
-		public $account;
+		public $settings;
 
 		public function __construct($settings) {
-			$this->account = DHAccount::find($settings);
+			$this->settings = $settings;
 		}
 		
-		public function pingbv($method, $body) {
-			$url = $this->account->authenticatedUrl($method);
+		public function pingbv($method, $body, $public = false) {
+			if ($public) {
+				$this->create_request_params($method, $public);
+			} else {
+				$accounts = DHAccount::allAccounts($this->settings);
+				foreach ($accounts as $pubkey => $value ) {
+					$this->create_request_params($method, $pubkey);
+				}
+			}
+		}
+
+		public function create_request_params($method, $pubkey) {
+			$account = DHAccount::find($this->settings, $pubkey);
+			$url = $account->authenticatedUrl($method);
 			$this->http_request($url, $body);
 		}
 

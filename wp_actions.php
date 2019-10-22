@@ -16,7 +16,6 @@ if (!class_exists('DHWPAction')) :
 		}
 	
 		public function activate() {
-			$account = DHAccount::find($this->settings);
 			if (!isset($_REQUEST['blogvaultkey'])) {
 				##BVKEYSLOCATE##
 			}
@@ -26,7 +25,7 @@ if (!class_exists('DHWPAction')) :
 				$this->siteinfo->basic($info);
 				$this->bvapi->pingbv('/bvapi/activate', $info);
 			} else {
-				$account->setup();
+				DHAccount::setup($this->settings);
 			}
 		}
 

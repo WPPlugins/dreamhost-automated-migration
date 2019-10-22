@@ -9,10 +9,10 @@ if (!class_exists('DHInfo')) :
 		public $badgeinfo = 'dhbadge';
 		public $ip_header_option = 'dhipheader';
 		public $brand_option = 'dhbrand';
-		public $version = '3.1';
+		public $version = '3.2';
 		public $webpage = 'https://www.dreamhost.com';
 		public $appurl = 'https://migrate.blogvault.net';
-		public $slug = 'migrate-to-dreamhost/dreamhost.php';
+		public $slug = 'dreamhost-automated-migration/dreamhost.php';
 		public $plug_redirect = 'dhredirect';
 		public $logo = '../assets/img/dreamhost.png';
 
@@ -78,7 +78,6 @@ if (!class_exists('DHInfo')) :
 		public function respInfo() {
 			return array(
 				"bvversion" => $this->version,
-				"asymauth" => "true",
 				"sha1" => "true"
 			);
 		}
