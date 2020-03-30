@@ -18,7 +18,7 @@ class BVAccountCallback extends BVCallbackBase {
 		switch ($request->method) {
 		case "addacc":
 			DHAccount::addAccount($this->settings, $params['public'], $params['secret']);
-			$resp = array("status" => $account->doesAccountExists($params['public']));
+			$resp = array("status" => DHAccount::exists($this->settings, $params['public']));
 			break;
 		case "rmacc":
 			$resp = array("status" => $account->remove($params['public']));
@@ -29,7 +29,7 @@ class BVAccountCallback extends BVCallbackBase {
 			$info['url'] = $params['url'];
 			$info['pubkey'] = $params['pubkey'];
 			$account->updateInfo($info);
-			$resp = array("status" => $account->doesAccountExists($params['pubkey']));
+			$resp = array("status" => DHAccount::exists($this->settings, $params['pubkey']));
 			break;
 		case "updtapikey":
 			$resp = array("status" => DHAccount::updateApiPublicKey($this->settings, $params['pubkey']));
