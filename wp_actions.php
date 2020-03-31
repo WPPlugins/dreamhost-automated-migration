@@ -36,8 +36,7 @@ if (!class_exists('DHWPAction')) :
 		}
 
 		public static function uninstall() {
-			##CLEARLPCONFIG##
-			##CLEARFWCONFIG##
+			##CLEARPTCONFIG##
 			##CLEARIPSTORE##
 		 	##CLEARDYNSYNCCONFIG##
 		}

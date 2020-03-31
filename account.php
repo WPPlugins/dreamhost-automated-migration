@@ -42,6 +42,10 @@ if (!class_exists('DHAccount')) :
 			return $str;
 		}
 
+		public static function sanitizeKey($key) {
+			return preg_replace('/[^a-zA-Z0-9_\-]/', '', $key);
+		}
+
 		public static function apiPublicAccount($settings) {
 			$pubkey = $settings->getOption(self::$api_public_key);
 			return self::find($settings, $pubkey);
@@ -118,7 +122,7 @@ if (!class_exists('DHAccount')) :
 			self::update($settings, $accounts);
 		}
 
-		public function respInfo() {
+		public function info() {
 			return array(
 				"public" => substr($this->public, 0, 6),
 				"sigmatch" => substr($this->sig_match, 0, 6)

@@ -6,10 +6,12 @@ class DHWPAdmin {
 	public $settings;
 	public $siteinfo;
 	public $bvinfo;
+	public $bvapi;
 
-	function __construct($settings, $siteinfo) {
+	function __construct($settings, $siteinfo, $bvapi) {
 		$this->settings = $settings;
 		$this->siteinfo = $siteinfo;
+		$this->bvapi = $bvapi;
 		$this->bvinfo = new DHInfo($this->settings);
 	}
 
@@ -18,6 +20,13 @@ class DHWPAdmin {
 			return network_admin_url('admin.php?page='.$this->bvinfo->plugname.$_params);
 		} else {
 			return admin_url('admin.php?page='.$this->bvinfo->plugname.$_params);
+		}
+	}
+
+	function removeAdminNotices() {
+		if (array_key_exists('page', $_REQUEST) && $_REQUEST['page'] == $this->bvinfo->plugname) {
+			remove_all_actions('admin_notices');
+			remove_all_actions('all_admin_notices');
 		}
 	}
 
@@ -32,7 +41,7 @@ class DHWPAdmin {
 				(array_key_exists('page', $_REQUEST) &&
 				$_REQUEST['page'] == $this->bvinfo->plugname)) {
 			$keys = str_split($_REQUEST['blogvaultkey'], 32);
-			DHAccount::addAccount($this->settings, $keys[0], $keys[1]);
+			DHAccount::addAccount($this->settings, DHAccount::sanitizeKey($keys[0]), DHAccount::sanitizeKey($keys[1]));
 			if (array_key_exists('redirect', $_REQUEST)) {
 				$location = $_REQUEST['redirect'];
 				wp_redirect($this->bvinfo->appUrl().'/migration/'.$location);
@@ -49,8 +58,9 @@ class DHWPAdmin {
 		$brand = $this->bvinfo->getBrandInfo();
 		if (!$brand || (!array_key_exists('hide', $brand) && !array_key_exists('hide_from_menu', $brand))) {
 			$bname = $this->bvinfo->getBrandName();
+			$icon = $this->bvinfo->getBrandIcon();
 			add_menu_page($bname, $bname, 'manage_options', $this->bvinfo->plugname,
-					array($this, 'adminPage'), plugins_url('assets/img/favicon.ico',  __FILE__ ));
+					array($this, 'adminPage'), plugins_url($icon,  __FILE__ ));
 		}
 	}
 
@@ -96,7 +106,7 @@ class DHWPAdmin {
 			echo '<div style="padding-bottom:0.5px; color:red;"><p>Incorrect Email.</p></div>';
 		}
 		else if (($error == "custom") && isset($_REQUEST['bvnonce']) && wp_verify_nonce($_REQUEST['bvnonce'], "bvnonce")) {
-			echo '<div style="padding-bottom:0.5px;color: red;"><p>'.base64_decode($_REQUEST['message']).'</p></div>';
+			echo '<div style="padding-bottom:0.5px;color: red;"><p>'.esc_html(base64_decode($_REQUEST['message'])).'</p></div>';
 		}
 	}
 
@@ -126,7 +136,6 @@ class DHWPAdmin {
 				"<input type='hidden' name='siteurl' value='".$this->siteinfo->siteurl()."'/>\n".
 				"<input type='hidden' name='dbsig' value='".$this->siteinfo->dbsig(false)."'/>\n".
 				"<input type='hidden' name='plug' value='".$this->bvinfo->plugname."'/>\n".
-				"<input type='hidden' name='adminurl' value='".$this->mainUrl()."'/>\n".
 				"<input type='hidden' name='bvversion' value='".$this->bvinfo->version."'/>\n".
 	 			"<input type='hidden' name='serverip' value='".$_SERVER["SERVER_ADDR"]."'/>\n".
 				"<input type='hidden' name='abspath' value='".ABSPATH."'/>\n".
@@ -149,7 +158,12 @@ class DHWPAdmin {
 	}
 
 	public function adminPage() {
-		require_once dirname( __FILE__ ) . '/admin/main_page.php';
+		require_once dirname( __FILE__ ) . '/admin/header.php';
+		$form_to_load = 'token_form.php';
+		if (isset($_REQUEST["ftp_details"])) {
+			$form_to_load = 'ftp_form.php';
+		}
+		require_once dirname( __FILE__ ) . '/admin/' . $form_to_load;
 	}
 
 	public function initBranding($plugins) {
