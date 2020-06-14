@@ -94,8 +94,8 @@ class BVMiscCallback extends BVCallbackBase {
 		case "dlttrsnt":
 			$resp = array("dlttrsnt" => $settings->deleteTransient($params['key']));
 			break;
-		case "setbvss":
-			$resp = array("status" => $settings->updateOption('bv_site_settings', $params['bv_site_settings']));
+		case "setmanulsignup":
+			$resp = array("setmanulsignup" => $settings->updateOption("bvmanualsignup", true));
 			break;
 		default:
 			$resp = false;

@@ -5,7 +5,7 @@ Plugin URI: https://www.dreamhost.com
 Description: The easiest way to migrate your site to DreamHost.
 Author: DreamHost
 Author URI: https://www.dreamhost.com
-Version: 4.4
+Version: 4.31
 Network: True
  */
 
@@ -69,7 +69,6 @@ if (is_admin()) {
 	add_action('admin_head', array($wpadmin, 'removeAdminNotices'), 3);
 	##ACTIVATEWARNING##
 	add_action('admin_enqueue_scripts', array($wpadmin, 'dhsecAdminMenu'));
-	##REMOVEDEACTIVATIONLINK##
 }
 
 
@@ -132,5 +131,4 @@ if ((array_key_exists('bvplugname', $_REQUEST)) && ($_REQUEST['bvplugname'] == "
 } else {
 	##PROTECTMODULE##
 	##DYNSYNCMODULE##
-	##WPAUTOUPDATEBLOCKMODULE##
 }
