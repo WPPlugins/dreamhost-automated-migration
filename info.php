@@ -9,7 +9,7 @@ if (!class_exists('DHInfo')) :
 		public $badgeinfo = 'dhbadge';
 		public $ip_header_option = 'dhipheader';
 		public $brand_option = 'dhbrand';
-		public $version = '3.9';
+		public $version = '4.4';
 		public $webpage = 'https://www.dreamhost.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'dreamhost-automated-migration/dreamhost.php';
@@ -21,9 +21,19 @@ if (!class_exists('DHInfo')) :
 			$this->settings = $settings;
 		}
 
-		public function canOverrideCW() {
-			$scanOption = $this->settings->getOption('bvoverridecw');
-			return (isset($scanOption) && $scanOption == 1);
+		public function canSetCWBranding() {
+			if (DHWPSiteInfo::isCWServer()) {
+
+				$bot_protect_accounts = DHAccount::accountsByType($this->settings, 'botprotect');
+				if (sizeof($bot_protect_accounts) >= 1)
+					return true;
+
+				$bot_protect_accounts = DHAccount::accountsByPattern($this->settings, 'email', '/@cw_user\.com$/');
+				if (sizeof($bot_protect_accounts) >= 1)
+					return true;
+			}
+
+			return false;
 		}
 
 		public function getBrandInfo() {

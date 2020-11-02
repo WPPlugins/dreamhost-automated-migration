@@ -8,7 +8,7 @@ class DHWPAdmin {
 	public $bvinfo;
 	public $bvapi;
 
-	function __construct($settings, $siteinfo, $bvapi) {
+	function __construct($settings, $siteinfo, $bvapi = null) {
 		$this->settings = $settings;
 		$this->siteinfo = $siteinfo;
 		$this->bvapi = $bvapi;
@@ -88,9 +88,7 @@ class DHWPAdmin {
 
 	public function dhsecAdminMenu($hook) {
 		if ($hook === 'toplevel_page_dreamhost') {
-			wp_register_style('bvdh_normalize', plugins_url('assets/css/normalize.css',__FILE__ ));
-			wp_register_style('bvdh_skeleton', plugins_url('assets/css/skeleton.css',__FILE__ ));
-			wp_register_style('bvdh_form-styles', plugins_url('assets/css/form-styles.css',__FILE__ ));
+			wp_register_style('bvdh_form-styles', plugins_url('assets/css/style.css',__FILE__ ));
 			wp_enqueue_style('bvdh_normalize');
 			wp_enqueue_style('bvdh_skeleton');
 			wp_enqueue_style('bvdh_form-styles');
@@ -136,6 +134,7 @@ class DHWPAdmin {
 				"<input type='hidden' name='siteurl' value='".$this->siteinfo->siteurl()."'/>\n".
 				"<input type='hidden' name='dbsig' value='".$this->siteinfo->dbsig(false)."'/>\n".
 				"<input type='hidden' name='plug' value='".$this->bvinfo->plugname."'/>\n".
+				"<input type='hidden' name='adminurl' value='".$this->mainUrl()."'/>\n".
 				"<input type='hidden' name='bvversion' value='".$this->bvinfo->version."'/>\n".
 	 			"<input type='hidden' name='serverip' value='".$_SERVER["SERVER_ADDR"]."'/>\n".
 				"<input type='hidden' name='abspath' value='".ABSPATH."'/>\n".
@@ -158,12 +157,7 @@ class DHWPAdmin {
 	}
 
 	public function adminPage() {
-		require_once dirname( __FILE__ ) . '/admin/header.php';
-		$form_to_load = 'token_form.php';
-		if (isset($_REQUEST["ftp_details"])) {
-			$form_to_load = 'ftp_form.php';
-		}
-		require_once dirname( __FILE__ ) . '/admin/' . $form_to_load;
+		require_once dirname( __FILE__ ) . '/admin/main_page.php';
 	}
 
 	public function initBranding($plugins) {
