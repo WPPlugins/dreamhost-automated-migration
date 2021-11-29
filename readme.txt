@@ -4,7 +4,7 @@ Tags: dreamhost, migration
 Requires at least: 4.0
 Tested up to: 5.8
 Requires PHP: 5.4.0
-Stable tag: 4.62
+Stable tag: 4.65
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,10 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 The DreamHost Automated Migration plugin makes migrating sites to the DreamHost platform effortless. Whether you are a developer with tons of experience moving sites or have never moved a site before, this plugin does all the hard work so that you don't have to. Move as many sites as you need, quickly and with minimal interaction.
 
 == CHANGELOG ==
+= 4.65 =
+* Robust handling of requests params.
+* Callback wing versioning.
+
 = 4.62 =
 * Added Support for Multi Table Callbacks
 * MultiTable Sync in single callback functionality added.
