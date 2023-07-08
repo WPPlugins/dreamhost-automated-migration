@@ -219,7 +219,7 @@ if (!class_exists('BVCallbackRequest')) :
 				return false;
 			}
 
-			$key_file = dirname( __FILE__ ) . '/../' . DHAccount::PUBLIC_KEY_FILE;
+			$key_file = dirname( __FILE__ ) . '/../public_keys/m_public.pub';
 			if (!file_exists($key_file)) {
 				array_push($this->error, "PUBLIC_KEY_NOT_FOUND");
 				return false;

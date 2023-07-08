@@ -9,8 +9,6 @@ if (!class_exists('DHAccount')) :
 		public static $api_public_key = 'bvApiPublic';
 		public static $accounts_list = 'bvAccountsList';
 
-		public const PUBLIC_KEY_FILE = 'public_keys/m_public.pub';
-	
 		public function __construct($settings, $public, $secret) {
 			$this->settings = $settings;
 			$this->public = $public;
