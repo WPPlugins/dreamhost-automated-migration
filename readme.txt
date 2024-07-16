@@ -2,9 +2,9 @@
 Contributors: dreamhost, blogvault, akshatc
 Tags: dreamhost, migration
 Requires at least: 4.0
-Tested up to: 6.5
-Requires PHP: 5.4.0
-Stable tag: 5.25
+Tested up to: 6.6
+Requires PHP: 5.6.0
+Stable tag: 5.56
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,9 @@ The DreamHost Automated Migration plugin makes migrating sites to the DreamHost 
 We require an email address to send you updates on the migration process, notify you of any errors that occur during the migration.
 
 == CHANGELOG ==
+= 5.56 =
+* Better handling for Activate Redirect
+
 = 5.25 =
 * Bug fix get_admin_url
 

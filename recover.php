@@ -7,9 +7,14 @@ if (!class_exists('DHRecover')) :
 		public static function defaultSecret($settings) {
 			$secret = self::getDefaultSecret($settings);
 			if (empty($secret)) {
-				$secret = DHAccount::randString(32);
-				self::updateDefaultSecret($settings, $secret);
+				$secret = DHRecover::refreshDefaultSecret($settings);
 			}
+			return $secret;
+		}
+
+		public static function refreshDefaultSecret($settings) {
+			$secret = DHAccount::randString(32);
+			self::updateDefaultSecret($settings, $secret);
 			return $secret;
 		}
 
