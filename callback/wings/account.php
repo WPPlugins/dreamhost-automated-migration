@@ -1,8 +1,8 @@
 <?php
 
 if (!defined('ABSPATH')) exit;
-if (!class_exists('BVAccountCallback')) :
-class BVAccountCallback extends BVCallbackBase {
+if (!class_exists('DHAccountCallback')) :
+class DHAccountCallback extends DHCallbackBase {
 	public $account;
 	public $settings;
 	

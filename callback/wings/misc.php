@@ -1,9 +1,9 @@
 <?php
 
 if (!defined('ABSPATH')) exit;
-if (!class_exists('BVMiscCallback')) :
+if (!class_exists('DHMiscCallback')) :
 	
-class BVMiscCallback extends BVCallbackBase {
+class DHMiscCallback extends DHCallbackBase {
 	public $settings;
 	public $bvinfo;
 	public $siteinfo;
