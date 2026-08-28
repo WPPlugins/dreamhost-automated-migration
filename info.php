@@ -11,7 +11,7 @@ if (!class_exists('DHInfo')) :
 		public $ip_header_option = 'dhipheader';
 		public $brand_option = 'dhbrand';
 		public $wp_lp_whitelabel_option = 'dhLpWhitelabelConf';
-		public $version = '6.65';
+		public $version = '6.72';
 		public $webpage = 'https://www.dreamhost.com';
 		public $appurl = 'https://migrate.blogvault.net';
 		public $slug = 'dreamhost-automated-migration/dreamhost.php';
